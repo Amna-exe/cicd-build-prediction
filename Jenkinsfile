@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE = "YOUR_DOCKERHUB_USERNAME/cicd-build-prediction:latest"
+        IMAGE = "ammnna11/cicd-build-prediction:latest"
     }
 
     stages {
