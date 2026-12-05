@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -18,16 +19,13 @@ pipeline {
                 withCredentials([
                     usernamePassword(
                         credentialsId: 'dockerhub-credentials',
-                        usernameVariable: 'ammnaa11',
-                        passwordVariable: 'dckr_pat_6YhbWgCbS_2vWzyTal1r1OA8-Xo'
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
                     )
                 ]) {
                     sh '''
-                        echo "$DOCKER_PASS" | docker login \
-                        -u "$DOCKER_USER" --password-stdin
-
-                        docker push $IMAGE
-
+                        echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                        docker push "$IMAGE"
                         docker logout
                     '''
                 }
